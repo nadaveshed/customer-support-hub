@@ -1,0 +1,69 @@
+spring:
+  application:
+    name: customer-support-hub
+
+  # MySQL Configuration (JPA)
+  datasource:
+    url: jdbc:mysql://localhost:3307/support_hub?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: support_user
+    password: support_pass
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+  # MongoDB Configuration
+  data:
+    mongodb:
+      uri: mongodb://mongo_user:mongo_pass@localhost:27017/support_hub?authSource=admin
+
+  # OAuth2 Resource Server (JWT)
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/support-hub
+          jwk-set-uri: http://localhost:8180/realms/support-hub/protocol/openid-connect/certs
+
+# Event Service Processor Configuration
+eventservice:
+  processor:
+    enabled: true
+    fixed-delay-ms: 1000      # Poll every 1 second
+    max-retry-count: 5        # Maximum retries before marking as failed
+    batch-size: 50            # Process up to 50 events per poll
+
+# Logging
+logging:
+  level:
+    root: INFO
+    com.example.supporthub: DEBUG
+    org.springframework.security: DEBUG
+
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+---
+# Test Profile
+spring:
+  config:
+    activate:
+      on-profile: test
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/support_hub_test
+    
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/support-hub-test

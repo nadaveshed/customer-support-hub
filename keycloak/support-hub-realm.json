@@ -1,0 +1,149 @@
+{
+    "realm": "support-hub",
+    "enabled": true,
+    "sslRequired": "external",
+    "registrationAllowed": true,
+    "loginWithEmailAllowed": true,
+    "duplicateEmailsAllowed": false,
+    "resetPasswordAllowed": true,
+    "editUsernameAllowed": false,
+    "bruteForceProtected": true,
+    "roles": {
+        "realm": [
+            {
+                "name": "ADMIN",
+                "description": "Administrator with full access"
+            },
+            {
+                "name": "AGENT",
+                "description": "Support agent with access to all customers and tickets"
+            },
+            {
+                "name": "CUSTOMER",
+                "description": "Customer with access to own profile and tickets"
+            }
+        ]
+    },
+    "clients": [
+        {
+            "clientId": "support-hub-client",
+            "enabled": true,
+            "publicClient": true,
+            "directAccessGrantsEnabled": true,
+            "standardFlowEnabled": true,
+            "implicitFlowEnabled": false,
+            "redirectUris": [
+                "http://localhost:8080/*"
+            ],
+            "webOrigins": [
+                "http://localhost:8080"
+            ],
+            "defaultClientScopes": [
+                "openid",
+                "profile",
+                "email",
+                "roles"
+            ],
+            "optionalClientScopes": []
+        }
+    ],
+    "users": [
+        {
+            "username": "admin@example.com",
+            "email": "admin@example.com",
+            "emailVerified": true,
+            "enabled": true,
+            "firstName": "Admin",
+            "lastName": "User",
+            "credentials": [
+                {
+                    "type": "password",
+                    "value": "admin123",
+                    "temporary": false
+                }
+            ],
+            "realmRoles": [
+                "ADMIN"
+            ]
+        },
+        {
+            "username": "agent@example.com",
+            "email": "agent@example.com",
+            "emailVerified": true,
+            "enabled": true,
+            "firstName": "Support",
+            "lastName": "Agent",
+            "credentials": [
+                {
+                    "type": "password",
+                    "value": "agent123",
+                    "temporary": false
+                }
+            ],
+            "realmRoles": [
+                "AGENT"
+            ]
+        },
+        {
+            "username": "customer@example.com",
+            "email": "customer@example.com",
+            "emailVerified": true,
+            "enabled": true,
+            "firstName": "John",
+            "lastName": "Customer",
+            "credentials": [
+                {
+                    "type": "password",
+                    "value": "customer123",
+                    "temporary": false
+                }
+            ],
+            "realmRoles": [
+                "CUSTOMER"
+            ]
+        },
+        {
+            "username": "customer2@example.com",
+            "email": "customer2@example.com",
+            "emailVerified": true,
+            "enabled": true,
+            "firstName": "Jane",
+            "lastName": "Customer",
+            "credentials": [
+                {
+                    "type": "password",
+                    "value": "customer123",
+                    "temporary": false
+                }
+            ],
+            "realmRoles": [
+                "CUSTOMER"
+            ]
+        }
+    ],
+    "clientScopes": [
+        {
+            "name": "roles",
+            "protocol": "openid-connect",
+            "attributes": {
+                "include.in.token.scope": "true"
+            },
+            "protocolMappers": [
+                {
+                    "name": "realm roles",
+                    "protocol": "openid-connect",
+                    "protocolMapper": "oidc-usermodel-realm-role-mapper",
+                    "consentRequired": false,
+                    "config": {
+                        "multivalued": "true",
+                        "userinfo.token.claim": "true",
+                        "id.token.claim": "true",
+                        "access.token.claim": "true",
+                        "claim.name": "roles",
+                        "jsonType.label": "String"
+                    }
+                }
+            ]
+        }
+    ]
+}
