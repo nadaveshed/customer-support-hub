@@ -8,9 +8,6 @@ import lombok.NoArgsConstructor;
 import java.time.LocalDateTime;
 import java.util.List;
 
-/**
- * Structured error response.
- */
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

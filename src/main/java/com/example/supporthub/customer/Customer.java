@@ -7,13 +7,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
 
-/**
- * Customer Entity (MySQL/JPA)
- * 
- * Represents a customer in the support system.
- * externalId maps to the JWT subject (sub) claim.
- * openTicketCount is updated atomically when tickets are created/closed.
- */
+
 @Entity
 @Table(name = "customers", indexes = {
     @Index(name = "idx_customer_external_id", columnList = "externalId", unique = true),
@@ -29,10 +23,6 @@ public class Customer {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    /**
-     * External ID from OAuth2 provider (JWT subject).
-     * This is the primary identifier used for authentication mapping.
-     */
     @Column(nullable = false, unique = true, length = 255)
     private String externalId;
 
@@ -51,10 +41,7 @@ public class Customer {
     @Column(length = 255)
     private String company;
 
-    /**
-     * Counter for open tickets. Updated atomically via repository method
-     * during ticket creation (increment) and closure (decrement).
-     */
+
     @Column(nullable = false)
     @Builder.Default
     private Integer openTicketCount = 0;
@@ -67,9 +54,6 @@ public class Customer {
     @Column(nullable = false)
     private LocalDateTime updatedAt;
 
-    /**
-     * Returns full name for display purposes.
-     */
     public String getFullName() {
         return firstName + " " + lastName;
     }
